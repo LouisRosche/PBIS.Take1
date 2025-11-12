@@ -1,0 +1,1566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kraken Pride LEAD Tickets - Kairos Academies positive behavior recognition system with 6 printable tickets per page">
+    <title>Kraken Pride LEAD Tickets - 6 Per Page</title>
+    <style>
+        @media screen {
+            .ticket-sheet {
+                margin-bottom: 0.5in;
+            }
+        }
+        
+        @media print {
+            body { 
+                margin: 0; 
+                padding: 0; 
+            }
+            .ticket-sheet {
+                page-break-after: always;
+                break-after: page;
+                margin-bottom: 0;
+            }
+            .ticket-sheet:last-child {
+                page-break-after: auto;
+                break-after: auto;
+            }
+        }
+        
+        @page {
+            margin: 0.3in;
+            size: 8.5in 11in;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f5f5f5;
+        }
+        
+        /* PAGE LAYOUT - 6 tickets per page (3 rows x 2 columns) */
+        .ticket-sheet {
+            width: 8.5in;
+            max-width: 8.5in;
+            height: auto;
+            min-height: 10in;
+            background: white;
+            margin: 0 auto;
+            padding: 0.3in;
+            box-sizing: border-box;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: repeat(3, minmax(3in, auto));
+            gap: 0.2in;
+            overflow: visible;
+            clear: both;
+        }
+        
+        /* FRONT SIDE */
+        .ticket-front {
+            border: 3px solid #1a472a;
+            padding: 12px;
+            background: linear-gradient(135deg, #ffffff 0%, #f9faf9 100%);
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+        }
+        
+        .ticket-header {
+            text-align: center;
+            border-bottom: 3px solid #1a472a;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+        }
+        
+        .header-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #1a472a;
+            margin: 0;
+            letter-spacing: 1.5px;
+        }
+        
+        .header-subtitle {
+            font-size: 9px;
+            color: #666;
+            margin: 3px 0 0 0;
+        }
+        
+        .student-info {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 8px;
+            margin-bottom: 8px;
+            font-size: 11px;
+        }
+        
+        .info-field {
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+        
+        .info-label {
+            font-weight: bold;
+            font-size: 10px;
+            color: #333;
+        }
+        
+        .info-line {
+            flex: 1;
+            border-bottom: 2px solid #333;
+            height: 16px;
+        }
+        
+        .house-section {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 6px;
+            margin-bottom: 10px;
+            padding: 6px;
+            background: #f0f0f0;
+            border-radius: 4px;
+        }
+        
+        .house-option {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 3px;
+        }
+        
+        /* Accessible checkbox styling */
+        .house-checkbox,
+        .behavior-checkbox {
+            width: 13px;
+            height: 13px;
+            border: 2px solid #1a472a;
+            background: white;
+            cursor: pointer;
+            appearance: none;
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        
+        .behavior-checkbox {
+            width: 10px;
+            height: 10px;
+            border-width: 1.5px;
+            flex-shrink: 0;
+            margin-top: 1px;
+        }
+        
+        .house-checkbox:checked,
+        .behavior-checkbox:checked {
+            background: #1a472a;
+            position: relative;
+        }
+        
+        .house-checkbox:checked::after,
+        .behavior-checkbox:checked::after {
+            content: '✓';
+            position: absolute;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .house-name {
+            font-weight: bold;
+            font-size: 8px;
+            text-align: center;
+        }
+        
+        .behaviors-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 8px;
+        }
+        
+        .lead-header {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3px;
+            margin-bottom: 6px;
+        }
+        
+        /* House Colors */
+        .lead-letter.reveur {
+            background: #0047AB;
+            color: white;
+        }
+        
+        .lead-letter.altruismo {
+            background: #1a1a1a;
+            color: white;
+        }
+        
+        .lead-letter.amistad {
+            background: #DC143C;
+            color: white;
+        }
+        
+        .lead-letter.isibindi {
+            background: #228B22;
+            color: white;
+        }
+        
+        .lead-letter {
+            text-align: center;
+            font-weight: bold;
+            font-size: 13px;
+            padding: 5px;
+            border-radius: 3px;
+        }
+        
+        .behaviors-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+            flex: 1;
+        }
+        
+        .behavior-column {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+        
+        .behavior-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 4px;
+            font-size: 7.5px;
+            line-height: 1.2;
+            min-height: 14px;
+        }
+        
+        .behavior-item label {
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            gap: 4px;
+            width: 100%;
+        }
+        
+        .behavior-item span {
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        
+        .note-section {
+            border-top: 2px solid #e0e0e0;
+            padding-top: 6px;
+        }
+        
+        .note-label {
+            font-weight: bold;
+            font-size: 9px;
+            color: #1a472a;
+            margin-bottom: 4px;
+        }
+        
+        .note-lines {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        
+        .note-line {
+            border-bottom: 1px solid #999;
+            height: 12px;
+        }
+        
+        .points-footer {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        
+        .points-box {
+            background: white;
+            border: 2px solid #1a472a;
+            padding: 6px;
+            text-align: center;
+            border-radius: 3px;
+        }
+        
+        .points-label {
+            font-size: 8px;
+            font-weight: bold;
+            color: #666;
+            margin: 0;
+            text-transform: uppercase;
+        }
+        
+        .points-number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #1a472a;
+            margin: 3px 0;
+            line-height: 1;
+        }
+        
+        .points-subtitle {
+            font-size: 7px;
+            color: #666;
+            margin: 0;
+        }
+        
+        /* BACK SIDE */
+        .ticket-back {
+            border: 3px solid #1a472a;
+            padding: 14px;
+            background: linear-gradient(135deg, #f9faf9 0%, #ffffff 100%);
+            display: flex;
+            flex-direction: column;
+            box-sizing: border-box;
+        }
+        
+        .back-header {
+            text-align: center;
+            border-bottom: 2px solid #1a472a;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
+        
+        .back-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #1a472a;
+            margin: 0;
+        }
+        
+        .back-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+        
+        .instruction-item {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .instruction-number {
+            font-weight: bold;
+            color: #1a472a;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+        
+        .instruction-text {
+            flex: 1;
+        }
+        
+        .instruction-text strong {
+            color: #1a472a;
+        }
+        
+        .social-banner {
+            background: linear-gradient(135deg, #d4af37 0%, #f4d03f 100%);
+            border: 2px solid #1a472a;
+            border-radius: 4px;
+            padding: 10px;
+            text-align: center;
+            margin-top: auto;
+        }
+        
+        .social-text {
+            font-size: 12px;
+            font-weight: bold;
+            color: #1a1a1a;
+            margin: 0;
+        }
+        
+        .hashtags {
+            font-size: 14px;
+            font-weight: bold;
+            color: #1a472a;
+            margin: 5px 0 0 0;
+            letter-spacing: 0.5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- PAGE 1: FRONTS (6 tickets) -->
+    <div class="ticket-sheet">
+        <!-- Ticket 1 -->
+        <form class="ticket-front" aria-label="Kraken Pride Ticket 1">
+            <div class="ticket-header">
+                <div class="header-title">⚓ KRAKEN PRIDE ⚓</div>
+                <div class="header-subtitle">Caught Showing LEAD!</div>
+            </div>
+            
+            <div class="student-info">
+                <div class="info-field">
+                    <span class="info-label">Name:</span>
+                    <div class="info-line"></div>
+                </div>
+                <div class="info-field">
+                    <span class="info-label">Date:</span>
+                    <div class="info-line"></div>
+                </div>
+            </div>
+            
+            <fieldset class="house-section" aria-label="Select House">
+                <legend class="sr-only">House Selection</legend>
+                <div class="house-option">
+                    <input type="checkbox" class="house-checkbox" id="t1-reveur" name="house" aria-label="Rêveur House">
+                    <label for="t1-reveur" class="house-name">Rêveur</label>
+                </div>
+                <div class="house-option">
+                    <input type="checkbox" class="house-checkbox" id="t1-altruismo" name="house" aria-label="Altruismo House">
+                    <label for="t1-altruismo" class="house-name">Altruismo</label>
+                </div>
+                <div class="house-option">
+                    <input type="checkbox" class="house-checkbox" id="t1-amistad" name="house" aria-label="Amistad House">
+                    <label for="t1-amistad" class="house-name">Amistad</label>
+                </div>
+                <div class="house-option">
+                    <input type="checkbox" class="house-checkbox" id="t1-isibindi" name="house" aria-label="Isibindi House">
+                    <label for="t1-isibindi" class="house-name">Isibindi</label>
+                </div>
+            </fieldset>
+            
+            <fieldset class="behaviors-section" aria-label="LEAD Behaviors">
+                <legend class="sr-only">Select Observed LEAD Behaviors</legend>
+                <div class="lead-header" role="presentation">
+                    <div class="lead-letter reveur" aria-label="Leadership">L</div>
+                    <div class="lead-letter altruismo" aria-label="Effort">E</div>
+                    <div class="lead-letter amistad" aria-label="Achievement">A</div>
+                    <div class="lead-letter isibindi" aria-label="Determination">D</div>
+                </div>
+                
+                <div class="behaviors-grid">
+                    <div class="behavior-column">
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Helped frustrated peer">
+                                <span>Helped peer</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Explained without answer">
+                                <span>Explained (no ans)</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Built community">
+                                <span>Built community</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="behavior-column">
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Didn't quit for 5+ minutes">
+                                <span>Didn't quit 5min+</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Revised after feedback">
+                                <span>Revised w/feedback</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Exceeded goal">
+                                <span>Exceeded goal</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="behavior-column">
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Asked clarifying question">
+                                <span>Asked clarifying ?</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Self-corrected">
+                                <span>Self-corrected</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Led by example">
+                                <span>Led by example</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="behavior-column">
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Built on peer idea">
+                                <span>Built on idea</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="STL tracked">
+                                <span>STL (tracked)</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Celebrated culture">
+                                <span>Celebrated culture</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            
+            <div class="note-section">
+                <div class="note-label">Note:</div>
+                <div class="note-lines">
+                    <div class="note-line"></div>
+                    <div class="note-line"></div>
+                </div>
+            </div>
+            
+            <div class="points-footer">
+                <div class="points-box">
+                    <div class="points-label">You Earn</div>
+                    <div class="points-number">10</div>
+                    <div class="points-subtitle">Personal Pts</div>
+                </div>
+                <div class="points-box">
+                    <div class="points-label">House Earns</div>
+                    <div class="points-number">10</div>
+                    <div class="points-subtitle">When Posted</div>
+                </div>
+            </div>
+        </form>
+
+        <!-- Tickets 2-6: Repeat the same structure with unique IDs -->
+        <form class="ticket-front" aria-label="Kraken Pride Ticket 2">
+            <div class="ticket-header">
+                <div class="header-title">⚓ KRAKEN PRIDE ⚓</div>
+                <div class="header-subtitle">Caught Showing LEAD!</div>
+            </div>
+            
+            <div class="student-info">
+                <div class="info-field">
+                    <span class="info-label">Name:</span>
+                    <div class="info-line"></div>
+                </div>
+                <div class="info-field">
+                    <span class="info-label">Date:</span>
+                    <div class="info-line"></div>
+                </div>
+            </div>
+            
+            <fieldset class="house-section" aria-label="Select House">
+                <legend class="sr-only">House Selection</legend>
+                <div class="house-option">
+                    <input type="checkbox" class="house-checkbox" id="t2-reveur" name="house" aria-label="Rêveur House">
+                    <label for="t2-reveur" class="house-name">Rêveur</label>
+                </div>
+                <div class="house-option">
+                    <input type="checkbox" class="house-checkbox" id="t2-altruismo" name="house" aria-label="Altruismo House">
+                    <label for="t2-altruismo" class="house-name">Altruismo</label>
+                </div>
+                <div class="house-option">
+                    <input type="checkbox" class="house-checkbox" id="t2-amistad" name="house" aria-label="Amistad House">
+                    <label for="t2-amistad" class="house-name">Amistad</label>
+                </div>
+                <div class="house-option">
+                    <input type="checkbox" class="house-checkbox" id="t2-isibindi" name="house" aria-label="Isibindi House">
+                    <label for="t2-isibindi" class="house-name">Isibindi</label>
+                </div>
+            </fieldset>
+            
+            <fieldset class="behaviors-section" aria-label="LEAD Behaviors">
+                <legend class="sr-only">Select Observed LEAD Behaviors</legend>
+                <div class="lead-header" role="presentation">
+                    <div class="lead-letter reveur" aria-label="Leadership">L</div>
+                    <div class="lead-letter altruismo" aria-label="Effort">E</div>
+                    <div class="lead-letter amistad" aria-label="Achievement">A</div>
+                    <div class="lead-letter isibindi" aria-label="Determination">D</div>
+                </div>
+                
+                <div class="behaviors-grid">
+                    <div class="behavior-column">
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Helped frustrated peer">
+                                <span>Helped peer</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Explained without answer">
+                                <span>Explained (no ans)</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Built community">
+                                <span>Built community</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="behavior-column">
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Didn't quit for 5+ minutes">
+                                <span>Didn't quit 5min+</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Revised after feedback">
+                                <span>Revised w/feedback</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Exceeded goal">
+                                <span>Exceeded goal</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="behavior-column">
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Asked clarifying question">
+                                <span>Asked clarifying ?</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Self-corrected">
+                                <span>Self-corrected</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Led by example">
+                                <span>Led by example</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="behavior-column">
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Built on peer idea">
+                                <span>Built on idea</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="STL tracked">
+                                <span>STL (tracked)</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Celebrated culture">
+                                <span>Celebrated culture</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            
+            <div class="note-section">
+                <div class="note-label">Note:</div>
+                <div class="note-lines">
+                    <div class="note-line"></div>
+                    <div class="note-line"></div>
+                </div>
+            </div>
+            
+            <div class="points-footer">
+                <div class="points-box">
+                    <div class="points-label">You Earn</div>
+                    <div class="points-number">10</div>
+                    <div class="points-subtitle">Personal Pts</div>
+                </div>
+                <div class="points-box">
+                    <div class="points-label">House Earns</div>
+                    <div class="points-number">10</div>
+                    <div class="points-subtitle">When Posted</div>
+                </div>
+            </div>
+        </form>
+
+        <!-- Ticket 3 -->
+        <form class="ticket-front" aria-label="Kraken Pride Ticket 3">
+            <div class="ticket-header">
+                <div class="header-title">⚓ KRAKEN PRIDE ⚓</div>
+                <div class="header-subtitle">Caught Showing LEAD!</div>
+            </div>
+            
+            <div class="student-info">
+                <div class="info-field">
+                    <span class="info-label">Name:</span>
+                    <div class="info-line"></div>
+                </div>
+                <div class="info-field">
+                    <span class="info-label">Date:</span>
+                    <div class="info-line"></div>
+                </div>
+            </div>
+            
+            <fieldset class="house-section" aria-label="Select House">
+                <legend class="sr-only">House Selection</legend>
+                <div class="house-option">
+                    <input type="checkbox" class="house-checkbox" id="t3-reveur" name="house" aria-label="Rêveur House">
+                    <label for="t3-reveur" class="house-name">Rêveur</label>
+                </div>
+                <div class="house-option">
+                    <input type="checkbox" class="house-checkbox" id="t3-altruismo" name="house" aria-label="Altruismo House">
+                    <label for="t3-altruismo" class="house-name">Altruismo</label>
+                </div>
+                <div class="house-option">
+                    <input type="checkbox" class="house-checkbox" id="t3-amistad" name="house" aria-label="Amistad House">
+                    <label for="t3-amistad" class="house-name">Amistad</label>
+                </div>
+                <div class="house-option">
+                    <input type="checkbox" class="house-checkbox" id="t3-isibindi" name="house" aria-label="Isibindi House">
+                    <label for="t3-isibindi" class="house-name">Isibindi</label>
+                </div>
+            </fieldset>
+            
+            <fieldset class="behaviors-section" aria-label="LEAD Behaviors">
+                <legend class="sr-only">Select Observed LEAD Behaviors</legend>
+                <div class="lead-header" role="presentation">
+                    <div class="lead-letter reveur" aria-label="Leadership">L</div>
+                    <div class="lead-letter altruismo" aria-label="Effort">E</div>
+                    <div class="lead-letter amistad" aria-label="Achievement">A</div>
+                    <div class="lead-letter isibindi" aria-label="Determination">D</div>
+                </div>
+                
+                <div class="behaviors-grid">
+                    <div class="behavior-column">
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Helped frustrated peer">
+                                <span>Helped peer</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Explained without answer">
+                                <span>Explained (no ans)</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Built community">
+                                <span>Built community</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="behavior-column">
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Didn't quit for 5+ minutes">
+                                <span>Didn't quit 5min+</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Revised after feedback">
+                                <span>Revised w/feedback</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Exceeded goal">
+                                <span>Exceeded goal</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="behavior-column">
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Asked clarifying question">
+                                <span>Asked clarifying ?</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Self-corrected">
+                                <span>Self-corrected</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Led by example">
+                                <span>Led by example</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="behavior-column">
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Built on peer idea">
+                                <span>Built on idea</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="STL tracked">
+                                <span>STL (tracked)</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Celebrated culture">
+                                <span>Celebrated culture</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            
+            <div class="note-section">
+                <div class="note-label">Note:</div>
+                <div class="note-lines">
+                    <div class="note-line"></div>
+                    <div class="note-line"></div>
+                </div>
+            </div>
+            
+            <div class="points-footer">
+                <div class="points-box">
+                    <div class="points-label">You Earn</div>
+                    <div class="points-number">10</div>
+                    <div class="points-subtitle">Personal Pts</div>
+                </div>
+                <div class="points-box">
+                    <div class="points-label">House Earns</div>
+                    <div class="points-number">10</div>
+                    <div class="points-subtitle">When Posted</div>
+                </div>
+            </div>
+        </form>
+
+        <!-- Ticket 4 -->
+        <form class="ticket-front" aria-label="Kraken Pride Ticket 4">
+            <div class="ticket-header">
+                <div class="header-title">⚓ KRAKEN PRIDE ⚓</div>
+                <div class="header-subtitle">Caught Showing LEAD!</div>
+            </div>
+            
+            <div class="student-info">
+                <div class="info-field">
+                    <span class="info-label">Name:</span>
+                    <div class="info-line"></div>
+                </div>
+                <div class="info-field">
+                    <span class="info-label">Date:</span>
+                    <div class="info-line"></div>
+                </div>
+            </div>
+            
+            <fieldset class="house-section" aria-label="Select House">
+                <legend class="sr-only">House Selection</legend>
+                <div class="house-option">
+                    <input type="checkbox" class="house-checkbox" id="t4-reveur" name="house" aria-label="Rêveur House">
+                    <label for="t4-reveur" class="house-name">Rêveur</label>
+                </div>
+                <div class="house-option">
+                    <input type="checkbox" class="house-checkbox" id="t4-altruismo" name="house" aria-label="Altruismo House">
+                    <label for="t4-altruismo" class="house-name">Altruismo</label>
+                </div>
+                <div class="house-option">
+                    <input type="checkbox" class="house-checkbox" id="t4-amistad" name="house" aria-label="Amistad House">
+                    <label for="t4-amistad" class="house-name">Amistad</label>
+                </div>
+                <div class="house-option">
+                    <input type="checkbox" class="house-checkbox" id="t4-isibindi" name="house" aria-label="Isibindi House">
+                    <label for="t4-isibindi" class="house-name">Isibindi</label>
+                </div>
+            </fieldset>
+            
+            <fieldset class="behaviors-section" aria-label="LEAD Behaviors">
+                <legend class="sr-only">Select Observed LEAD Behaviors</legend>
+                <div class="lead-header" role="presentation">
+                    <div class="lead-letter reveur" aria-label="Leadership">L</div>
+                    <div class="lead-letter altruismo" aria-label="Effort">E</div>
+                    <div class="lead-letter amistad" aria-label="Achievement">A</div>
+                    <div class="lead-letter isibindi" aria-label="Determination">D</div>
+                </div>
+                
+                <div class="behaviors-grid">
+                    <div class="behavior-column">
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Helped frustrated peer">
+                                <span>Helped peer</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Explained without answer">
+                                <span>Explained (no ans)</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Built community">
+                                <span>Built community</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="behavior-column">
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Didn't quit for 5+ minutes">
+                                <span>Didn't quit 5min+</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Revised after feedback">
+                                <span>Revised w/feedback</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Exceeded goal">
+                                <span>Exceeded goal</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="behavior-column">
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Asked clarifying question">
+                                <span>Asked clarifying ?</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Self-corrected">
+                                <span>Self-corrected</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Led by example">
+                                <span>Led by example</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="behavior-column">
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Built on peer idea">
+                                <span>Built on idea</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="STL tracked">
+                                <span>STL (tracked)</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Celebrated culture">
+                                <span>Celebrated culture</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            
+            <div class="note-section">
+                <div class="note-label">Note:</div>
+                <div class="note-lines">
+                    <div class="note-line"></div>
+                    <div class="note-line"></div>
+                </div>
+            </div>
+            
+            <div class="points-footer">
+                <div class="points-box">
+                    <div class="points-label">You Earn</div>
+                    <div class="points-number">10</div>
+                    <div class="points-subtitle">Personal Pts</div>
+                </div>
+                <div class="points-box">
+                    <div class="points-label">House Earns</div>
+                    <div class="points-number">10</div>
+                    <div class="points-subtitle">When Posted</div>
+                </div>
+            </div>
+        </form>
+
+        <!-- Ticket 5 -->
+        <form class="ticket-front" aria-label="Kraken Pride Ticket 5">
+            <div class="ticket-header">
+                <div class="header-title">⚓ KRAKEN PRIDE ⚓</div>
+                <div class="header-subtitle">Caught Showing LEAD!</div>
+            </div>
+            
+            <div class="student-info">
+                <div class="info-field">
+                    <span class="info-label">Name:</span>
+                    <div class="info-line"></div>
+                </div>
+                <div class="info-field">
+                    <span class="info-label">Date:</span>
+                    <div class="info-line"></div>
+                </div>
+            </div>
+            
+            <fieldset class="house-section" aria-label="Select House">
+                <legend class="sr-only">House Selection</legend>
+                <div class="house-option">
+                    <input type="checkbox" class="house-checkbox" id="t5-reveur" name="house" aria-label="Rêveur House">
+                    <label for="t5-reveur" class="house-name">Rêveur</label>
+                </div>
+                <div class="house-option">
+                    <input type="checkbox" class="house-checkbox" id="t5-altruismo" name="house" aria-label="Altruismo House">
+                    <label for="t5-altruismo" class="house-name">Altruismo</label>
+                </div>
+                <div class="house-option">
+                    <input type="checkbox" class="house-checkbox" id="t5-amistad" name="house" aria-label="Amistad House">
+                    <label for="t5-amistad" class="house-name">Amistad</label>
+                </div>
+                <div class="house-option">
+                    <input type="checkbox" class="house-checkbox" id="t5-isibindi" name="house" aria-label="Isibindi House">
+                    <label for="t5-isibindi" class="house-name">Isibindi</label>
+                </div>
+            </fieldset>
+            
+            <fieldset class="behaviors-section" aria-label="LEAD Behaviors">
+                <legend class="sr-only">Select Observed LEAD Behaviors</legend>
+                <div class="lead-header" role="presentation">
+                    <div class="lead-letter reveur" aria-label="Leadership">L</div>
+                    <div class="lead-letter altruismo" aria-label="Effort">E</div>
+                    <div class="lead-letter amistad" aria-label="Achievement">A</div>
+                    <div class="lead-letter isibindi" aria-label="Determination">D</div>
+                </div>
+                
+                <div class="behaviors-grid">
+                    <div class="behavior-column">
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Helped frustrated peer">
+                                <span>Helped peer</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Explained without answer">
+                                <span>Explained (no ans)</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Built community">
+                                <span>Built community</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="behavior-column">
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Didn't quit for 5+ minutes">
+                                <span>Didn't quit 5min+</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Revised after feedback">
+                                <span>Revised w/feedback</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Exceeded goal">
+                                <span>Exceeded goal</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="behavior-column">
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Asked clarifying question">
+                                <span>Asked clarifying ?</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Self-corrected">
+                                <span>Self-corrected</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Led by example">
+                                <span>Led by example</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="behavior-column">
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Built on peer idea">
+                                <span>Built on idea</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="STL tracked">
+                                <span>STL (tracked)</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Celebrated culture">
+                                <span>Celebrated culture</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            
+            <div class="note-section">
+                <div class="note-label">Note:</div>
+                <div class="note-lines">
+                    <div class="note-line"></div>
+                    <div class="note-line"></div>
+                </div>
+            </div>
+            
+            <div class="points-footer">
+                <div class="points-box">
+                    <div class="points-label">You Earn</div>
+                    <div class="points-number">10</div>
+                    <div class="points-subtitle">Personal Pts</div>
+                </div>
+                <div class="points-box">
+                    <div class="points-label">House Earns</div>
+                    <div class="points-number">10</div>
+                    <div class="points-subtitle">When Posted</div>
+                </div>
+            </div>
+        </form>
+
+        <!-- Ticket 6 -->
+        <form class="ticket-front" aria-label="Kraken Pride Ticket 6">
+            <div class="ticket-header">
+                <div class="header-title">⚓ KRAKEN PRIDE ⚓</div>
+                <div class="header-subtitle">Caught Showing LEAD!</div>
+            </div>
+            
+            <div class="student-info">
+                <div class="info-field">
+                    <span class="info-label">Name:</span>
+                    <div class="info-line"></div>
+                </div>
+                <div class="info-field">
+                    <span class="info-label">Date:</span>
+                    <div class="info-line"></div>
+                </div>
+            </div>
+            
+            <fieldset class="house-section" aria-label="Select House">
+                <legend class="sr-only">House Selection</legend>
+                <div class="house-option">
+                    <input type="checkbox" class="house-checkbox" id="t6-reveur" name="house" aria-label="Rêveur House">
+                    <label for="t6-reveur" class="house-name">Rêveur</label>
+                </div>
+                <div class="house-option">
+                    <input type="checkbox" class="house-checkbox" id="t6-altruismo" name="house" aria-label="Altruismo House">
+                    <label for="t6-altruismo" class="house-name">Altruismo</label>
+                </div>
+                <div class="house-option">
+                    <input type="checkbox" class="house-checkbox" id="t6-amistad" name="house" aria-label="Amistad House">
+                    <label for="t6-amistad" class="house-name">Amistad</label>
+                </div>
+                <div class="house-option">
+                    <input type="checkbox" class="house-checkbox" id="t6-isibindi" name="house" aria-label="Isibindi House">
+                    <label for="t6-isibindi" class="house-name">Isibindi</label>
+                </div>
+            </fieldset>
+            
+            <fieldset class="behaviors-section" aria-label="LEAD Behaviors">
+                <legend class="sr-only">Select Observed LEAD Behaviors</legend>
+                <div class="lead-header" role="presentation">
+                    <div class="lead-letter reveur" aria-label="Leadership">L</div>
+                    <div class="lead-letter altruismo" aria-label="Effort">E</div>
+                    <div class="lead-letter amistad" aria-label="Achievement">A</div>
+                    <div class="lead-letter isibindi" aria-label="Determination">D</div>
+                </div>
+                
+                <div class="behaviors-grid">
+                    <div class="behavior-column">
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Helped frustrated peer">
+                                <span>Helped peer</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Explained without answer">
+                                <span>Explained (no ans)</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Built community">
+                                <span>Built community</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="behavior-column">
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Didn't quit for 5+ minutes">
+                                <span>Didn't quit 5min+</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Revised after feedback">
+                                <span>Revised w/feedback</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Exceeded goal">
+                                <span>Exceeded goal</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="behavior-column">
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Asked clarifying question">
+                                <span>Asked clarifying ?</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Self-corrected">
+                                <span>Self-corrected</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Led by example">
+                                <span>Led by example</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="behavior-column">
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Built on peer idea">
+                                <span>Built on idea</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="STL tracked">
+                                <span>STL (tracked)</span>
+                            </label>
+                        </div>
+                        <div class="behavior-item">
+                            <label>
+                                <input type="checkbox" class="behavior-checkbox" aria-label="Celebrated culture">
+                                <span>Celebrated culture</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </fieldset>
+            
+            <div class="note-section">
+                <div class="note-label">Note:</div>
+                <div class="note-lines">
+                    <div class="note-line"></div>
+                    <div class="note-line"></div>
+                </div>
+            </div>
+            
+            <div class="points-footer">
+                <div class="points-box">
+                    <div class="points-label">You Earn</div>
+                    <div class="points-number">10</div>
+                    <div class="points-subtitle">Personal Pts</div>
+                </div>
+                <div class="points-box">
+                    <div class="points-label">House Earns</div>
+                    <div class="points-number">10</div>
+                    <div class="points-subtitle">When Posted</div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- PAGE 2: BACKS (6 tickets) - Ordered for short-edge duplex: 2,1,4,3,6,5 -->
+    <div class="ticket-sheet">
+        <!-- Back for Ticket 2 (top-left position) -->
+        <article class="ticket-back" aria-label="Kraken Pride Ticket Instructions">
+            <header class="back-header">
+                <h2 class="back-title">How To Make Your House Win</h2>
+            </header>
+            
+            <div class="back-content">
+                <div class="instruction-item">
+                    <div class="instruction-number" aria-hidden="true">1.</div>
+                    <div class="instruction-text">
+                        <strong>You earned 10 personal points!</strong> These are yours. Collect them to show your LEAD growth.
+                    </div>
+                </div>
+                
+                <div class="instruction-item">
+                    <div class="instruction-number" aria-hidden="true">2.</div>
+                    <div class="instruction-text">
+                        <strong>Your house earns 10 points when your family posts:</strong> Take a photo of/with your scholar holding this ticket, post to social media with <strong>#KrakenPride #KairosAcademies</strong>
+                    </div>
+                </div>
+                
+                <div class="instruction-item">
+                    <div class="instruction-number" aria-hidden="true">3.</div>
+                    <div class="instruction-text">
+                        <strong>Every post = monthly prize entry</strong> for families who shared their Kraken's success!
+                    </div>
+                </div>
+            </div>
+            
+            <div class="social-banner">
+                <div class="social-text">Want your house to win? Encourage your family to post!</div>
+                <div class="hashtags">#KrakenPride #KairosAcademies</div>
+            </div>
+        </article>
+
+        <!-- Back for Ticket 1 (top-right position) -->
+        <article class="ticket-back" aria-label="Kraken Pride Ticket Instructions">
+            <header class="back-header">
+                <h2 class="back-title">How To Make Your House Win</h2>
+            </header>
+            
+            <div class="back-content">
+                <div class="instruction-item">
+                    <div class="instruction-number" aria-hidden="true">1.</div>
+                    <div class="instruction-text">
+                        <strong>You earned 10 personal points!</strong> These are yours. Collect them to show your LEAD growth.
+                    </div>
+                </div>
+                
+                <div class="instruction-item">
+                    <div class="instruction-number" aria-hidden="true">2.</div>
+                    <div class="instruction-text">
+                        <strong>Your house earns 10 points when your family posts:</strong> Take a photo of/with your scholar holding this ticket, post to social media with <strong>#KrakenPride #KairosAcademies</strong>
+                    </div>
+                </div>
+                
+                <div class="instruction-item">
+                    <div class="instruction-number" aria-hidden="true">3.</div>
+                    <div class="instruction-text">
+                        <strong>Every post = monthly prize entry</strong> for families who shared their Kraken's success!
+                    </div>
+                </div>
+            </div>
+            
+            <div class="social-banner">
+                <div class="social-text">Want your house to win? Encourage your family to post!</div>
+                <div class="hashtags">#KrakenPride #KairosAcademies</div>
+            </div>
+        </article>
+
+        <!-- Back for Ticket 4 (middle-left position) -->
+        <article class="ticket-back" aria-label="Kraken Pride Ticket Instructions">
+            <header class="back-header">
+                <h2 class="back-title">How To Make Your House Win</h2>
+            </header>
+            
+            <div class="back-content">
+                <div class="instruction-item">
+                    <div class="instruction-number" aria-hidden="true">1.</div>
+                    <div class="instruction-text">
+                        <strong>You earned 10 personal points!</strong> These are yours. Collect them to show your LEAD growth.
+                    </div>
+                </div>
+                
+                <div class="instruction-item">
+                    <div class="instruction-number" aria-hidden="true">2.</div>
+                    <div class="instruction-text">
+                        <strong>Your house earns 10 points when your family posts:</strong> Take a photo of/with your scholar holding this ticket, post to social media with <strong>#KrakenPride #KairosAcademies</strong>
+                    </div>
+                </div>
+                
+                <div class="instruction-item">
+                    <div class="instruction-number" aria-hidden="true">3.</div>
+                    <div class="instruction-text">
+                        <strong>Every post = monthly prize entry</strong> for families who shared their Kraken's success!
+                    </div>
+                </div>
+            </div>
+            
+            <div class="social-banner">
+                <div class="social-text">Want your house to win? Encourage your family to post!</div>
+                <div class="hashtags">#KrakenPride #KairosAcademies</div>
+            </div>
+        </article>
+
+        <!-- Back for Ticket 3 (middle-right position) -->
+        <article class="ticket-back" aria-label="Kraken Pride Ticket Instructions">
+            <header class="back-header">
+                <h2 class="back-title">How To Make Your House Win</h2>
+            </header>
+            
+            <div class="back-content">
+                <div class="instruction-item">
+                    <div class="instruction-number" aria-hidden="true">1.</div>
+                    <div class="instruction-text">
+                        <strong>You earned 10 personal points!</strong> These are yours. Collect them to show your LEAD growth.
+                    </div>
+                </div>
+                
+                <div class="instruction-item">
+                    <div class="instruction-number" aria-hidden="true">2.</div>
+                    <div class="instruction-text">
+                        <strong>Your house earns 10 points when your family posts:</strong> Take a photo of/with your scholar holding this ticket, post to social media with <strong>#KrakenPride #KairosAcademies</strong>
+                    </div>
+                </div>
+                
+                <div class="instruction-item">
+                    <div class="instruction-number" aria-hidden="true">3.</div>
+                    <div class="instruction-text">
+                        <strong>Every post = monthly prize entry</strong> for families who shared their Kraken's success!
+                    </div>
+                </div>
+            </div>
+            
+            <div class="social-banner">
+                <div class="social-text">Want your house to win? Encourage your family to post!</div>
+                <div class="hashtags">#KrakenPride #KairosAcademies</div>
+            </div>
+        </article>
+
+        <!-- Back for Ticket 6 (bottom-left position) -->
+        <article class="ticket-back" aria-label="Kraken Pride Ticket Instructions">
+            <header class="back-header">
+                <h2 class="back-title">How To Make Your House Win</h2>
+            </header>
+            
+            <div class="back-content">
+                <div class="instruction-item">
+                    <div class="instruction-number" aria-hidden="true">1.</div>
+                    <div class="instruction-text">
+                        <strong>You earned 10 personal points!</strong> These are yours. Collect them to show your LEAD growth.
+                    </div>
+                </div>
+                
+                <div class="instruction-item">
+                    <div class="instruction-number" aria-hidden="true">2.</div>
+                    <div class="instruction-text">
+                        <strong>Your house earns 10 points when your family posts:</strong> Take a photo of/with your scholar holding this ticket, post to social media with <strong>#KrakenPride #KairosAcademies</strong>
+                    </div>
+                </div>
+                
+                <div class="instruction-item">
+                    <div class="instruction-number" aria-hidden="true">3.</div>
+                    <div class="instruction-text">
+                        <strong>Every post = monthly prize entry</strong> for families who shared their Kraken's success!
+                    </div>
+                </div>
+            </div>
+            
+            <div class="social-banner">
+                <div class="social-text">Want your house to win? Encourage your family to post!</div>
+                <div class="hashtags">#KrakenPride #KairosAcademies</div>
+            </div>
+        </article>
+
+        <!-- Back for Ticket 5 (bottom-right position) -->
+        <article class="ticket-back" aria-label="Kraken Pride Ticket Instructions">
+            <header class="back-header">
+                <h2 class="back-title">How To Make Your House Win</h2>
+            </header>
+            
+            <div class="back-content">
+                <div class="instruction-item">
+                    <div class="instruction-number" aria-hidden="true">1.</div>
+                    <div class="instruction-text">
+                        <strong>You earned 10 personal points!</strong> These are yours. Collect them to show your LEAD growth.
+                    </div>
+                </div>
+                
+                <div class="instruction-item">
+                    <div class="instruction-number" aria-hidden="true">2.</div>
+                    <div class="instruction-text">
+                        <strong>Your house earns 10 points when your family posts:</strong> Take a photo of/with your scholar holding this ticket, post to social media with <strong>#KrakenPride #KairosAcademies</strong>
+                    </div>
+                </div>
+                
+                <div class="instruction-item">
+                    <div class="instruction-number" aria-hidden="true">3.</div>
+                    <div class="instruction-text">
+                        <strong>Every post = monthly prize entry</strong> for families who shared their Kraken's success!
+                    </div>
+                </div>
+            </div>
+            
+            <div class="social-banner">
+                <div class="social-text">Want your house to win? Encourage your family to post!</div>
+                <div class="hashtags">#KrakenPride #KairosAcademies</div>
+            </div>
+        </article>
+    </div>
+
+    <!-- Hidden styles for screen readers -->
+    <style>
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+    </style>
+</body>
+</html>
